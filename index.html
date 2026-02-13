@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You 💗</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;500;700&family=Prompt:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:'Prompt','Kanit',sans-serif;background:#000;color:#fff;overflow:hidden}
+    .page{display:none;width:100vw;height:100vh;justify-content:center;align-items:center;flex-direction:column;text-align:center;padding:20px}
+    .active{display:flex}
+    button{padding:14px 26px;border-radius:22px;border:none;background:#ffb6d9;color:#000;font-size:18px;margin-top:20px;cursor:pointer}
+
+    /* HACK */
+    #hackScreen{position:relative;background:#000;overflow:hidden}
+    #matrix{position:absolute;top:0;left:0;width:100%;height:100%;color:#00ff88;font-size:16px;line-height:18px;white-space:pre-wrap;opacity:.9;padding:20px}
+    #hackDone{position:absolute;font-size:32px;color:#ffb6d9;text-shadow:0 0 10px #ffb6d9;}
+
+    input{padding:12px;border-radius:12px;border:none;font-size:20px;text-align:center}
+    .choice{font-size:26px;margin:10px;background:#fff;color:#000;padding:12px 20px;border-radius:16px;cursor:pointer}
+    .gallery img{width:120px;height:120px;object-fit:cover;margin:8px;border-radius:16px}
+
+    .chatBox{width:92%;max-width:420px;height:70vh;background:#111;border-radius:20px;padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+    .msg{padding:10px 14px;border-radius:16px;max-width:70%;animation:fade .4s ease}
+    .left{background:#333;align-self:flex-start}
+    .right{background:#ffb6d9;color:#000;align-self:flex-end}
+    @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+    .timer{font-size:30px;margin-top:20px}
+    .gift{font-size:80px;cursor:pointer;animation:float 2s infinite ease-in-out}
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+  </style>
+</head>
+<body>
+
+<!-- HACK PAGE -->
+<div class="page active" id="hackScreen" onclick="skipHack()">
+  <div id="matrix"></div>
+  <h2 id="hackDone" style="display:none">ระบบนี้ถูกแฮ็กด้วยเธอแล้ว 💗</h2>
+</div>
+
+<!-- PASSWORD -->
+<div class="page" id="page1">
+  <h2>ใส่รหัสผ่านก่อน ลืมรึยาง</h2>
+  <input id="pass" type="password" placeholder="รหัสลับ" />
+  <button onclick="checkPass()">ยืนยัน</button>
+</div>
+
+<!-- QUESTION -->
+<div class="page" id="page2">
+  <h2>ใครงอนบ่อยกว่ากัน?</h2>
+  <div class="choice" onclick="wrong()">พี่</div>
+  <div class="choice" onclick="nextPage(3)">หนู</div>
+</div>
+
+<!-- GALLERY -->
+<div class="page" id="page3">
+  <h2>หนูทำให้น้าา รอเจอกันเดี๋ยวเอาไปให้</h2>
+  <div class="gallery">
+    <img src="https://picsum.photos/200?1">
+    <img src="https://picsum.photos/200?2">
+    <img src="https://picsum.photos/200?3">
+  </div>
+  <button onclick="nextPage(4)">ต่อไป</button>
+</div>
+
+<!-- DO NOT PRESS -->
+<div class="page" id="page4">
+  <h2>ห้ามกดนะ</h2>
+  <button onclick="alert('กดเข้ามาทำไม อยากเป็นแฟนหนูไง๊ 💗')">กด</button>
+  <button onclick="nextPage(5)">ไปต่อๆ</button>
+</div>
+
+<!-- LONG CHAT -->
+<div class="page" id="page5">
+  <div class="chatBox" id="chat"></div>
+  <button onclick="nextPage(6)">ต่อไป</button>
+</div>
+
+<!-- TIMER PAGE -->
+<div class="page" id="page6">
+  <h2>คุยกันมาแล้วกี่วันน้าา</h2>
+  <div class="timer" id="timer"></div>
+  <button onclick="nextPage(7)">ต่อไป</button>
+</div>
+
+<!-- GIFT PAGE -->
+<div class="page" id="page7">
+  <div class="gift" onclick="alert('เปิดของขวัญแล้วนะ 💗\nหัวใจเค้าเองงง')">🎁</div>
+  <button onclick="nextPage(8)">หน้าสุดท้าย</button>
+</div>
+
+<!-- FINAL -->
+<div class="page" id="page8" style="background:#000;color:#ffb6d9">
+  <h1>ปีนี้…เป็นวาเลนไทน์ปีแรกที่มีคนคุย คุยต่อไปเรื่อยๆเลยได้มั้ยน้าา</h1>
+  <button onclick="alert('จริงป่าว 💗')">ได้สิ</button>
+  <button onclick="alert('ก็ต้องได้อยู่แล้ว 😆')">ได้อยู่แล้ว</button>
+  <audio autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<script>
+/* TYPE HACK TEXT */
+const hackLines=[
+ 'ACCESSING HEART SYSTEM...',
+ 'BYPASSING FIREWALL...',
+ 'INJECTING LOVE SCRIPT...',
+ 'OVERRIDING EMOTIONS...',
+ 'FINALIZING...'
+];
+let hi=0,ci=0;
+function typeHack(){
+ if(hi>=hackLines.length){
+   document.getElementById('hackDone').style.display='block';
+   return;
+ }
+ const line=hackLines[hi];
+ if(ci<line.length){
+   matrix.textContent+=line[ci];
+   ci++;
+   setTimeout(typeHack,40);
+ }else{
+   matrix.textContent+='\n';
+   hi++;ci=0;
+   setTimeout(typeHack,200);
+ }
+}
+setTimeout(typeHack,500);
+
+function skipHack(){nextPage(1)}
+
+function nextPage(n){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page'+n)?.classList.add('active')}
+function checkPass(){document.getElementById('pass').value==='24062554'?nextPage(2):alert('ผิดอะ งอนแล้ว 😤')}
+function wrong(){alert('งอน 😤')}
+
+/* CHAT */
+const scriptMsgs=[
+ ['left','รูปหมายิ้ม'],
+ ['right','อะไรร5555 😊'],
+ ['left','รูปหมาตา งง'],
+ ['right','อะระ'],
+ ['right','🤪'],
+ ['right','55555 ล้อเล่น']
+];
+let chatI=0;
+function playChat(){
+ if(chatI>=scriptMsgs.length) return;
+ const d=document.createElement('div');
+ d.className='msg '+scriptMsgs[chatI][0];
+ d.textContent=scriptMsgs[chatI][1];
+ chat.appendChild(d);
+ chat.scrollTop=chat.scrollHeight;
+ chatI++;
+ setTimeout(playChat,1500);
+}
+setTimeout(playChat,1000);
+
+/* TIMER */
+const start=new Date('2024-06-24T00:00:00');
+setInterval(()=>{
+ const diff=new Date()-start;
+ const d=Math.floor(diff/86400000);
+ const h=Math.floor(diff/3600000)%24;
+ const m=Math.floor(diff/60000)%60;
+ const s=Math.floor(diff/1000)%60;
+ timer.textContent=`${d} วัน ${h} ชม ${m} นาที ${s} วิ`;
+},1000);
+</script>
+</body>
+</html>
